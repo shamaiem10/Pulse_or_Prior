@@ -1,0 +1,3 @@
+model,E1_MAE,E1_skill,E2a_skill,E2b_skill,E4_ratio,E5_ratio,verdict,E1_MAE_strict,E1_skill_strict,E2a_skill_strict,E2b_skill_strict,E4_ratio_strict,E5_ratio_strict,verdict_strict
+tscan,2.535,0.742,0.973,0.972,12.646,22.086,Result A,2.535,0.742,0.973,0.972,12.646,22.086,Result A
+physnet,0.24,0.976,0.973,0.964,97.933,152.05,Result A,0.24,0.976,0.973,0.964,97.933,152.05,Result A
