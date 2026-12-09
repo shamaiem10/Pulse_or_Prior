@@ -5,6 +5,6 @@ cache: G:/PulseOrPrior_Data/preprocessed_cache      # one cache per model, all 4
 filelists: G:/PulseOrPrior_Data/filelists           # per-split toolbox file lists into the shared cache
 perturbed: G:/PulseOrPrior_Data/perturbed           # shuffled / frozen copies of test videos
 checkpoints: G:/PulseOrPrior_Data/checkpoints
-toolbox_runs: G:/PulseOrPrior_Data/toolbox_runs
+toolbox_runs: D:/PulseOrPrior_Runs                     # checkpoints + raw outputs (internal drive)
 toolbox: third_party/rPPG-Toolbox                    # relative to repo root
 train_cache: D:/PulseOrPrior_Cache                   # fast internal copy used for training (float32); G: is a slow USB drive
