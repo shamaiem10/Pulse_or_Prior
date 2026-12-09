@@ -1,0 +1,305 @@
+=> Merging a config file from C:\Users\sa\pulse_or_prior\experiments\E5_frozen\configs\tscan_s100.yaml
+Configuration:
+BASE: ['']
+DEVICE: cuda:0
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: FFT
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: D:/PulseOrPrior_Runs/E1_standard/tscan_s100/UBFC_tscan_72_c180/PreTrainedModels/E1_standard_tscan_s100_Epoch29.pth
+LOG:
+  PATH: D:\PulseOrPrior_Runs\E5_frozen\tscan_s100
+MODEL:
+  BIGSMALL:
+    FRAME_DEPTH: 3
+  DROP_RATE: 0.2
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+  FactorizePhys:
+    CHANNELS: 3
+    FRAME_NUM: 160
+    MD_FSAM: False
+    MD_INFERENCE: True
+    MD_R: 1
+    MD_RESIDUAL: True
+    MD_S: 1
+    MD_STEPS: 4
+    MD_TRANSFORM: T_KAB
+    MD_TYPE: NMF
+    TYPE: Standard
+  MODEL_DIR: D:\PulseOrPrior_Runs\E5_frozen\tscan_s100\UBFC_tscan_72_c180_frozen\PreTrainedModels
+  NAME: Tscan
+  PHYSFORMER:
+    DIM: 96
+    FF_DIM: 144
+    NUM_HEADS: 4
+    NUM_LAYERS: 12
+    PATCH_SIZE: 4
+    THETA: 0.7
+  PHYSNET:
+    FRAME_NUM: 64
+  RESUME: 
+  TSCAN:
+    FRAME_DEPTH: 10
+  iBVPNet:
+    CHANNELS: 3
+    FRAME_NUM: 160
+NUM_OF_GPU_TRAIN: 1
+TEST:
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: D:\PulseOrPrior_Cache\UBFC_tscan_72_c180_frozen
+    DATASET: UBFC-rPPG
+    DATA_FORMAT: NDCHW
+    DATA_PATH: G:\BLOOM_Data\UBFC\DATASET_Extracted
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: UBFC_tscan_72_c180_frozen
+    FILE_LIST_PATH: G:\PulseOrPrior_Data\filelists\tscan\frozen_test.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['DiffNormalized', 'Standardized']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: DiffNormalized
+      RESIZE:
+        H: 72
+        W: 72
+      USE_PSUEDO_PPG_LABEL: False
+  METRICS: ['MAE']
+  OUTPUT_SAVE_DIR: D:\PulseOrPrior_Runs\E5_frozen\tscan_s100\UBFC_tscan_72_c180_frozen\saved_test_outputs
+  USE_LAST_EPOCH: True
+TOOLBOX_MODE: only_test
+TRAIN:
+  BATCH_SIZE: 4
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: D:\PulseOrPrior_Cache\UBFC_tscan_72_c180_frozen
+    DATASET: UBFC-rPPG
+    DATA_FORMAT: NDCHW
+    DATA_PATH: G:\BLOOM_Data\UBFC\DATASET_Extracted
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: UBFC_tscan_72_c180_frozen
+    FILE_LIST_PATH: G:\PulseOrPrior_Data\filelists\tscan\frozen_test.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['DiffNormalized', 'Standardized']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: DiffNormalized
+      RESIZE:
+        H: 72
+        W: 72
+      USE_PSUEDO_PPG_LABEL: False
+  EPOCHS: 30
+  LR: 0.009
+  MODEL_FILE_NAME: E5_frozen_tscan_s100
+  OPTIMIZER:
+    BETAS: (0.9, 0.999)
+    EPS: 0.0001
+    MOMENTUM: 0.9
+  PLOT_LOSSES_AND_LR: False
+UNSUPERVISED:
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: PreprocessedData\_SizeW128_SizeH128_ClipLength180_DataType_DataAugNone_LabelType_Crop_faceTrue_BackendHC_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised
+    DATASET: 
+    DATA_FORMAT: NDCHW
+    DATA_PATH: 
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: _SizeW128_SizeH128_ClipLength180_DataType_DataAugNone_LabelType_Crop_faceTrue_BackendHC_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised
+    FILE_LIST_PATH: PreprocessedData\DataFileLists\_SizeW128_SizeH128_ClipLength180_DataType_DataAugNone_LabelType_Crop_faceTrue_BackendHC_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised_0.0_1.0.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 0
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: 
+      RESIZE:
+        H: 128
+        W: 128
+      USE_PSUEDO_PPG_LABEL: False
+  METHOD: []
+  METRICS: []
+  OUTPUT_SAVE_DIR: 
+VALID:
+  DATA:
+    BEGIN: 0.8
+    CACHED_PATH: /gscratch/ubicomp/xliu0/data3/mnt/Datasets/rppg_toolbox/PreprocessedData
+    DATASET: UBFC-rPPG
+    DATA_FORMAT: NDCHW
+    DATA_PATH: /gscratch/ubicomp/xliu0/data3/mnt/Datasets/UBFC-rPPG/RawData
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: 
+    FILE_LIST_PATH: PreprocessedData\DataFileLists
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['DiffNormalized', 'Standardized']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: DiffNormalized
+      RESIZE:
+        H: 72
+        W: 72
+      USE_PSUEDO_PPG_LABEL: False
+
+Cached Data Path D:\PulseOrPrior_Cache\UBFC_tscan_72_c180_frozen
+
+File List Path G:\PulseOrPrior_Data\filelists\tscan\frozen_test.csv
+ test Preprocessed Dataset Length: 131
+
+
+===Testing===
+Testing uses pretrained model!
+Running model evaluation on the testing dataset!
+  0%|                                                    | 0/33 [00:00<?, ?it/s]  3%|#3                                          | 1/33 [00:00<00:11,  2.79it/s]  6%|##6                                         | 2/33 [00:00<00:07,  3.93it/s]  9%|####                                        | 3/33 [00:00<00:06,  4.67it/s] 12%|#####3                                      | 4/33 [00:00<00:05,  5.06it/s] 15%|######6                                     | 5/33 [00:01<00:05,  5.42it/s] 18%|########                                    | 6/33 [00:01<00:04,  5.58it/s] 21%|#########3                                  | 7/33 [00:01<00:04,  5.77it/s] 24%|##########6                                 | 8/33 [00:01<00:04,  5.80it/s] 27%|############                                | 9/33 [00:01<00:04,  5.90it/s] 30%|#############                              | 10/33 [00:01<00:03,  5.94it/s] 33%|##############3                            | 11/33 [00:02<00:03,  6.01it/s] 36%|###############6                           | 12/33 [00:02<00:03,  5.96it/s] 39%|################9                          | 13/33 [00:02<00:03,  6.01it/s] 42%|##################2                        | 14/33 [00:02<00:03,  5.98it/s] 45%|###################5                       | 15/33 [00:02<00:02,  6.04it/s] 48%|####################8                      | 16/33 [00:02<00:02,  5.99it/s] 52%|######################1                    | 17/33 [00:03<00:02,  6.08it/s] 55%|#######################4                   | 18/33 [00:03<00:02,  6.03it/s] 58%|########################7                  | 19/33 [00:03<00:02,  6.09it/s] 61%|##########################                 | 20/33 [00:03<00:02,  6.02it/s] 64%|###########################3               | 21/33 [00:03<00:01,  6.09it/s] 67%|############################6              | 22/33 [00:03<00:01,  6.02it/s] 70%|#############################9             | 23/33 [00:04<00:01,  6.06it/s] 73%|###############################2           | 24/33 [00:04<00:01,  6.07it/s] 76%|################################5          | 25/33 [00:04<00:01,  6.12it/s] 79%|#################################8         | 26/33 [00:04<00:01,  6.04it/s] 82%|###################################1       | 27/33 [00:04<00:00,  6.08it/s] 85%|####################################4      | 28/33 [00:04<00:00,  6.01it/s] 88%|#####################################7     | 29/33 [00:05<00:00,  6.07it/s] 91%|#######################################    | 30/33 [00:05<00:00,  6.06it/s] 94%|########################################3  | 31/33 [00:05<00:00,  6.12it/s] 97%|#########################################6 | 32/33 [00:05<00:00,  6.14it/s]100%|###########################################| 33/33 [00:05<00:00,  6.51it/s]100%|###########################################| 33/33 [00:05<00:00,  5.87it/s]
+
+Calculating metrics!
+  0%|                                                    | 0/12 [00:00<?, ?it/s]  8%|###6                                        | 1/12 [00:00<00:04,  2.35it/s] 17%|#######3                                    | 2/12 [00:00<00:03,  2.54it/s] 25%|###########                                 | 3/12 [00:01<00:03,  2.62it/s] 33%|##############6                             | 4/12 [00:01<00:04,  1.91it/s] 42%|##################3                         | 5/12 [00:02<00:03,  1.95it/s] 50%|######################                      | 6/12 [00:02<00:02,  2.15it/s] 58%|#########################6                  | 7/12 [00:03<00:02,  2.30it/s] 67%|#############################3              | 8/12 [00:03<00:01,  2.41it/s] 75%|#################################           | 9/12 [00:03<00:01,  2.50it/s] 83%|###################################8       | 10/12 [00:04<00:00,  2.55it/s] 92%|#######################################4   | 11/12 [00:04<00:00,  2.72it/s]100%|###########################################| 12/12 [00:04<00:00,  2.70it/s]100%|###########################################| 12/12 [00:04<00:00,  2.43it/s]
+FFT MAE (FFT Label): 83.49609375 +/- 2.6407846255839766
+Saving outputs to: D:\PulseOrPrior_Runs\E5_frozen\tscan_s100\UBFC_tscan_72_c180_frozen\saved_test_outputs\E1_standard_tscan_s100_Epoch29_UBFC-rPPG_outputs.pickle
