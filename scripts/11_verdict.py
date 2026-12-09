@@ -21,6 +21,16 @@ def main() -> int:
     df = pd.DataFrame(rows)
     write_csv(df.round(3), paths.REPO / "results" / "tables" / "verdict.csv")
     print("NUMBERS AND VERDICT:\n" + df.round(3).to_string(index=False))
+
+    # Robustness (not the pre-registered verdict): same rules on the extra seeds.
+    extra = [s for s in rules.get("seeds", {}).get("extra_if_time", []) if (summary.seed == s).any()]
+    if extra:
+        rows = [{"seed": s, **verdict.decide(summary, rules, m, seed=s)} for s in [100, *extra] for m in toolbox.MODELS]
+        by_seed = pd.DataFrame(rows)
+        write_csv(by_seed.round(3), paths.REPO / "results" / "tables" / "verdict_by_seed.csv")
+        print("\nSAME RULES, EVERY SEED (robustness only; the verdict above uses seed 100):")
+        print(by_seed.round(3)[["seed", "model", "E1_MAE", "E1_skill", "E2a_skill", "E2b_skill",
+                                "E4_ratio", "E5_ratio", "verdict", "verdict_strict"]].to_string(index=False))
     return 0
 
 

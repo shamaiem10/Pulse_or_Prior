@@ -1,0 +1,7 @@
+seed,model,E1_MAE,E1_skill,E2a_skill,E2b_skill,E4_ratio,E5_ratio,verdict,E1_MAE_strict,E1_skill_strict,E2a_skill_strict,E2b_skill_strict,E4_ratio_strict,E5_ratio_strict,verdict_strict
+100,tscan,2.535,0.742,0.973,0.972,12.646,22.086,Result A,2.535,0.742,0.973,0.972,12.646,22.086,Result A
+100,physnet,0.24,0.976,0.973,0.964,97.933,152.05,Result A,0.24,0.976,0.973,0.964,97.933,152.05,Result A
+101,tscan,2.533,0.742,0.987,0.963,12.322,18.771,Result A,2.533,0.742,0.987,0.963,12.322,18.771,Result A
+101,physnet,0.303,0.969,0.979,0.924,69.525,123.828,Result A,0.303,0.969,0.979,0.924,69.525,123.828,Result A
+102,tscan,3.306,0.664,0.982,0.964,9.855,16.769,Result A,3.306,0.664,0.982,0.964,9.855,16.769,Result A
+102,physnet,0.292,0.97,0.949,0.926,68.829,105.021,Result A,0.292,0.97,0.949,0.926,68.829,105.021,Result A

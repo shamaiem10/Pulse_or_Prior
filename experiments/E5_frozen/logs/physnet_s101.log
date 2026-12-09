@@ -1,0 +1,306 @@
+=> Merging a config file from C:\Users\sa\pulse_or_prior\experiments\E5_frozen\configs\physnet_s101.yaml
+Configuration:
+BASE: ['']
+DEVICE: cuda:0
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: FFT
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: D:/PulseOrPrior_Runs/E1_standard/physnet_s101/UBFC_physnet_72_c128/PreTrainedModels/E1_standard_physnet_s101_Epoch29.pth
+LOG:
+  PATH: D:\PulseOrPrior_Runs\E5_frozen\physnet_s101
+MODEL:
+  BIGSMALL:
+    FRAME_DEPTH: 3
+  DROP_RATE: 0.2
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+  FactorizePhys:
+    CHANNELS: 3
+    FRAME_NUM: 160
+    MD_FSAM: False
+    MD_INFERENCE: True
+    MD_R: 1
+    MD_RESIDUAL: True
+    MD_S: 1
+    MD_STEPS: 4
+    MD_TRANSFORM: T_KAB
+    MD_TYPE: NMF
+    TYPE: Standard
+  MODEL_DIR: D:\PulseOrPrior_Runs\E5_frozen\physnet_s101\UBFC_physnet_72_c128_frozen\PreTrainedModels
+  NAME: Physnet
+  PHYSFORMER:
+    DIM: 96
+    FF_DIM: 144
+    NUM_HEADS: 4
+    NUM_LAYERS: 12
+    PATCH_SIZE: 4
+    THETA: 0.7
+  PHYSNET:
+    FRAME_NUM: 128
+  RESUME: 
+  TSCAN:
+    FRAME_DEPTH: 10
+  iBVPNet:
+    CHANNELS: 3
+    FRAME_NUM: 160
+NUM_OF_GPU_TRAIN: 1
+TEST:
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: D:\PulseOrPrior_Cache\UBFC_physnet_72_c128_frozen
+    DATASET: UBFC-rPPG
+    DATA_FORMAT: NCDHW
+    DATA_PATH: G:\BLOOM_Data\UBFC\DATASET_Extracted
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: UBFC_physnet_72_c128_frozen
+    FILE_LIST_PATH: G:\PulseOrPrior_Data\filelists\physnet\frozen_test.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 128
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['DiffNormalized']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: DiffNormalized
+      RESIZE:
+        H: 72
+        W: 72
+      USE_PSUEDO_PPG_LABEL: False
+  METRICS: ['MAE']
+  OUTPUT_SAVE_DIR: D:\PulseOrPrior_Runs\E5_frozen\physnet_s101\UBFC_physnet_72_c128_frozen\saved_test_outputs
+  USE_LAST_EPOCH: True
+TOOLBOX_MODE: only_test
+TRAIN:
+  BATCH_SIZE: 4
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: D:\PulseOrPrior_Cache\UBFC_physnet_72_c128_frozen
+    DATASET: UBFC-rPPG
+    DATA_FORMAT: NCDHW
+    DATA_PATH: G:\BLOOM_Data\UBFC\DATASET_Extracted
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: UBFC_physnet_72_c128_frozen
+    FILE_LIST_PATH: G:\PulseOrPrior_Data\filelists\physnet\frozen_test.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 128
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['DiffNormalized']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: DiffNormalized
+      RESIZE:
+        H: 72
+        W: 72
+      USE_PSUEDO_PPG_LABEL: False
+  EPOCHS: 30
+  LR: 0.009
+  MODEL_FILE_NAME: E5_frozen_physnet_s101
+  OPTIMIZER:
+    BETAS: (0.9, 0.999)
+    EPS: 0.0001
+    MOMENTUM: 0.9
+  PLOT_LOSSES_AND_LR: False
+UNSUPERVISED:
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: PreprocessedData\_SizeW128_SizeH128_ClipLength180_DataType_DataAugNone_LabelType_Crop_faceTrue_BackendHC_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised
+    DATASET: 
+    DATA_FORMAT: NDCHW
+    DATA_PATH: 
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: _SizeW128_SizeH128_ClipLength180_DataType_DataAugNone_LabelType_Crop_faceTrue_BackendHC_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised
+    FILE_LIST_PATH: PreprocessedData\DataFileLists\_SizeW128_SizeH128_ClipLength180_DataType_DataAugNone_LabelType_Crop_faceTrue_BackendHC_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised_0.0_1.0.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 0
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      CHUNK_LENGTH: 180
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: 
+      RESIZE:
+        H: 128
+        W: 128
+      USE_PSUEDO_PPG_LABEL: False
+  METHOD: []
+  METRICS: []
+  OUTPUT_SAVE_DIR: 
+VALID:
+  DATA:
+    BEGIN: 0.8
+    CACHED_PATH: /gscratch/ubicomp/xliu0/data3/mnt/Datasets/rppg_toolbox/PreprocessedData
+    DATASET: UBFC-rPPG
+    DATA_FORMAT: NCDHW
+    DATA_PATH: /gscratch/ubicomp/xliu0/data3/mnt/Datasets/UBFC-rPPG/RawData
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: 
+    FILE_LIST_PATH: /data2/rppg_datasets/DataFileLists/
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 128
+      CROP_FACE:
+        BACKEND: HC
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['DiffNormalized']
+      DO_CHUNK: True
+      IBVP:
+        DATA_MODE: RGB
+      LABEL_TYPE: DiffNormalized
+      RESIZE:
+        H: 72
+        W: 72
+      USE_PSUEDO_PPG_LABEL: False
+
+Cached Data Path D:\PulseOrPrior_Cache\UBFC_physnet_72_c128_frozen
+
+File List Path G:\PulseOrPrior_Data\filelists\physnet\frozen_test.csv
+ test Preprocessed Dataset Length: 181
+
+
+===Testing===
+Testing uses pretrained model!
+D:/PulseOrPrior_Runs/E1_standard/physnet_s101/UBFC_physnet_72_c128/PreTrainedModels/E1_standard_physnet_s101_Epoch29.pth
+Running model evaluation on the testing dataset!
+  0%|                                                    | 0/46 [00:00<?, ?it/s]  2%|9                                           | 1/46 [00:00<00:09,  4.57it/s]  7%|##8                                         | 3/46 [00:00<00:04,  8.77it/s] 11%|####7                                       | 5/46 [00:00<00:03, 10.56it/s] 15%|######6                                     | 7/46 [00:00<00:03, 11.68it/s] 20%|########6                                   | 9/46 [00:00<00:03, 12.29it/s] 24%|##########2                                | 11/46 [00:00<00:02, 12.68it/s] 28%|############1                              | 13/46 [00:01<00:02, 12.90it/s] 33%|##############                             | 15/46 [00:01<00:02, 13.15it/s] 37%|###############8                           | 17/46 [00:01<00:02, 13.31it/s] 41%|#################7                         | 19/46 [00:01<00:02, 13.30it/s] 46%|###################6                       | 21/46 [00:01<00:01, 12.79it/s] 50%|#####################5                     | 23/46 [00:01<00:01, 13.03it/s] 54%|#######################3                   | 25/46 [00:02<00:01, 13.07it/s] 59%|#########################2                 | 27/46 [00:02<00:01, 13.25it/s] 63%|###########################1               | 29/46 [00:02<00:01, 13.33it/s] 67%|############################9              | 31/46 [00:02<00:01, 13.30it/s] 72%|##############################8            | 33/46 [00:02<00:00, 13.36it/s] 76%|################################7          | 35/46 [00:02<00:00, 13.30it/s] 80%|##################################5        | 37/46 [00:02<00:00, 13.27it/s] 85%|####################################4      | 39/46 [00:03<00:00, 13.39it/s] 89%|######################################3    | 41/46 [00:03<00:00, 13.44it/s] 93%|########################################1  | 43/46 [00:03<00:00, 13.39it/s] 98%|########################################## | 45/46 [00:03<00:00, 13.47it/s]100%|###########################################| 46/46 [00:03<00:00, 12.95it/s]
+
+Calculating metrics!
+  0%|                                                    | 0/12 [00:00<?, ?it/s]  8%|###6                                        | 1/12 [00:00<00:07,  1.42it/s] 17%|#######3                                    | 2/12 [00:01<00:04,  2.01it/s] 25%|###########                                 | 3/12 [00:01<00:03,  2.31it/s] 33%|##############6                             | 4/12 [00:01<00:03,  2.50it/s] 42%|##################3                         | 5/12 [00:02<00:02,  2.62it/s] 50%|######################                      | 6/12 [00:02<00:02,  2.69it/s] 58%|#########################6                  | 7/12 [00:02<00:01,  2.75it/s] 67%|#############################3              | 8/12 [00:03<00:01,  2.78it/s] 75%|#################################           | 9/12 [00:03<00:01,  2.80it/s] 83%|###################################8       | 10/12 [00:03<00:00,  2.82it/s] 92%|#######################################4   | 11/12 [00:04<00:00,  2.82it/s]100%|###########################################| 12/12 [00:04<00:00,  2.83it/s]100%|###########################################| 12/12 [00:04<00:00,  2.63it/s]
+FFT MAE (FFT Label): 39.990234375 +/- 2.58846636431723
+Saving outputs to: D:\PulseOrPrior_Runs\E5_frozen\physnet_s101\UBFC_physnet_72_c128_frozen\saved_test_outputs\E1_standard_physnet_s101_Epoch29_UBFC-rPPG_outputs.pickle
