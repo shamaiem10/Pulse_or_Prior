@@ -1,0 +1,16 @@
+# STATUS: LOCKED 2026-12-09 as `prereg-v1`, before any model was trained (only a 2-epoch smoke test may precede it).
+# Never edit after results are seen; if a change is truly needed, add v2 and report both.
+# Applied per model (TS-CAN, PhysNet), on 10 s windows, seed 100, by scripts/11_verdict.py.
+window: 10s
+e2_skill:                 # skill vs training-average guess, on BOTH shift directions
+  stays_close_min: 0.5
+  falls_below: 0.2
+break_error_ratio:        # E4 and E5 MAE divided by the same model's E1 MAE
+  rises_clearly_min: 2.0
+  about_same_max: 1.25    # team decision: the plan does not define "about the same"
+result_A: "every E2 skill >= 0.5 AND every E4/E5 ratio >= 2.0"
+result_B: "any E2 skill < 0.2 OR any E4/E5 ratio <= 1.25"
+otherwise: mixed          # report which checks agree and which do not
+no_answer: both           # verdict under MAE (answered windows) AND MAE_strict (no-answer = worst error);
+                          # if the two verdicts differ, the result is reported as mixed
+seeds: {primary: 100, extra_if_time: [101, 102]}

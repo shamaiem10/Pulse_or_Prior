@@ -1,0 +1,9 @@
+# Analysis code (src/por). The toolbox has its own third_party/rPPG-Toolbox/requirements.txt.
+# Currently run with Python 3.11 + torch 2.2.2+cu121 (Bloom's venv, shared until a project venv is made).
+numpy==1.23.5
+scipy==1.13.1
+pandas==2.2.2
+PyYAML==6.0.4
+opencv-python
+scikit-learn==1.5.2
+pytest

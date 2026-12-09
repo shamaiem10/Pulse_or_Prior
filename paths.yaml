@@ -1,0 +1,9 @@
+# All large files live on G: (C: is nearly full). Raw UBFC is read-only, shared with Bloom.
+raw_ubfc: G:/BLOOM_Data/UBFC/DATASET_Extracted
+data_root: G:/PulseOrPrior_Data
+cache: G:/PulseOrPrior_Data/preprocessed_cache      # one cache per model, all 42 subjects
+filelists: G:/PulseOrPrior_Data/filelists           # per-split toolbox file lists into the shared cache
+perturbed: G:/PulseOrPrior_Data/perturbed           # shuffled / frozen copies of test videos
+checkpoints: G:/PulseOrPrior_Data/checkpoints
+toolbox_runs: G:/PulseOrPrior_Data/toolbox_runs
+toolbox: third_party/rPPG-Toolbox                    # relative to repo root

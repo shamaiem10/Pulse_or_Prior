@@ -1,0 +1,78 @@
+diff --git a/dataset/data_loader/BaseLoader.py b/dataset/data_loader/BaseLoader.py
+index d350fad..9b406fd 100644
+--- a/dataset/data_loader/BaseLoader.py
++++ b/dataset/data_loader/BaseLoader.py
+@@ -473,7 +473,15 @@ class BaseLoader(Dataset):
+             count += 1
+         return input_path_name_list, label_path_name_list
+ 
+-    def multi_process_manager(self, data_dirs, config_preprocess, multi_process_quota=8):
++    def multi_process_manager(self, data_dirs, config_preprocess, multi_process_quota=2):
++        # Lowered from the toolbox's default of 8: each worker loads an
++        # entire raw video into memory as a uint8 array before any
++        # cropping/chunking happens (UBFCrPPGLoader.read_video) — a
++        # longer UBFC-rPPG clip is 1.7GB+ on its own, so 8 concurrent
++        # workers can spike well past available RAM on this machine (31GB
++        # total, confirmed OOM crashes with the default). 2 keeps peak
++        # usage comfortably bounded at the cost of slower preprocessing,
++        # which only runs once per dataset anyway (results are cached).
+         """Allocate dataset preprocessing across multiple processes.
+ 
+         Args:
+diff --git a/main.py b/main.py
+index d7a243f..0d0e079 100644
+--- a/main.py
++++ b/main.py
+@@ -191,7 +191,7 @@ if __name__ == "__main__":
+                 device=config.DEVICE)
+             data_loader_dict['train'] = DataLoader(
+                 dataset=train_data_loader,
+-                num_workers=16,
++                num_workers=2,  # lowered from 16 — Windows spawn-based multiprocessing re-imports the whole module tree per worker, OOM-crashed at 16 concurrent reimports on this machine
+                 batch_size=config.TRAIN.BATCH_SIZE,
+                 shuffle=True,
+                 worker_init_fn=seed_worker,
+@@ -239,7 +239,7 @@ if __name__ == "__main__":
+                 device=config.DEVICE)
+             data_loader_dict["valid"] = DataLoader(
+                 dataset=valid_data,
+-                num_workers=16,
++                num_workers=2,  # lowered from 16 — Windows spawn-based multiprocessing re-imports the whole module tree per worker, OOM-crashed at 16 concurrent reimports on this machine
+                 batch_size=config.TRAIN.BATCH_SIZE,  # batch size for val is the same as train
+                 shuffle=False,
+                 worker_init_fn=seed_worker,
+@@ -289,7 +289,7 @@ if __name__ == "__main__":
+                 device=config.DEVICE)
+             data_loader_dict["test"] = DataLoader(
+                 dataset=test_data,
+-                num_workers=16,
++                num_workers=2,  # lowered from 16 — Windows spawn-based multiprocessing re-imports the whole module tree per worker, OOM-crashed at 16 concurrent reimports on this machine
+                 batch_size=config.INFERENCE.BATCH_SIZE,
+                 shuffle=False,
+                 worker_init_fn=seed_worker,
+@@ -325,7 +325,7 @@ if __name__ == "__main__":
+             device=config.DEVICE)
+         data_loader_dict["unsupervised"] = DataLoader(
+             dataset=unsupervised_data,
+-            num_workers=16,
++            num_workers=2,  # lowered from 16 — Windows spawn-based multiprocessing re-imports the whole module tree per worker, OOM-crashed at 16 concurrent reimports on this machine
+             batch_size=1,
+             shuffle=False,
+             worker_init_fn=seed_worker,
+diff --git a/neural_methods/trainer/__init__.py b/neural_methods/trainer/__init__.py
+index 66a6526..166f5d4 100644
+--- a/neural_methods/trainer/__init__.py
++++ b/neural_methods/trainer/__init__.py
+@@ -6,6 +6,11 @@ import neural_methods.trainer.DeepPhysTrainer
+ import neural_methods.trainer.EfficientPhysTrainer
+ import neural_methods.trainer.BigSmallTrainer
+ import neural_methods.trainer.PhysFormerTrainer
+-import neural_methods.trainer.PhysMambaTrainer
++# PhysMambaTrainer skipped locally: its model (PhysMamba.py) imports
++# mamba_ssm, which needs a Linux/CUDA-toolkit build chain not set up on
++# this Windows machine. We only need PhysnetTrainer for the Bloom
++# PhysNet-vs-classical comparison, not PhysMamba. This file lives in a
++# gitignored local clone (backend/rppg_toolbox/), not the Bloom repo.
++# import neural_methods.trainer.PhysMambaTrainer
+ import neural_methods.trainer.RhythmFormerTrainer
+ import neural_methods.trainer.FactorizePhysTrainer

@@ -1,0 +1,68 @@
+{
+  "E1_10s": {
+    "train_mean_hr": 98.57,
+    "regression": {
+      "coef": {
+        "motion_mean": -1.4193,
+        "brightness_mean": -0.2291
+      },
+      "intercept": 127.146,
+      "train_r2": 0.0125
+    }
+  },
+  "E1_30s": {
+    "train_mean_hr": 99.66,
+    "regression": {
+      "coef": {
+        "motion_mean": -3.3236,
+        "brightness_mean": -0.2836
+      },
+      "intercept": 136.629,
+      "train_r2": 0.0174
+    }
+  },
+  "E2a_10s": {
+    "train_mean_hr": 84.113,
+    "regression": {
+      "coef": {
+        "motion_mean": -12.4204,
+        "brightness_mean": -0.412
+      },
+      "intercept": 145.632,
+      "train_r2": 0.1117
+    }
+  },
+  "E2a_30s": {
+    "train_mean_hr": 84.089,
+    "regression": {
+      "coef": {
+        "motion_mean": -18.4768,
+        "brightness_mean": -0.4402
+      },
+      "intercept": 155.083,
+      "train_r2": 0.1399
+    }
+  },
+  "E2b_10s": {
+    "train_mean_hr": 111.154,
+    "regression": {
+      "coef": {
+        "motion_mean": 5.903,
+        "brightness_mean": 0.0539
+      },
+      "intercept": 98.892,
+      "train_r2": 0.0204
+    }
+  },
+  "E2b_30s": {
+    "train_mean_hr": 112.725,
+    "regression": {
+      "coef": {
+        "motion_mean": 6.4478,
+        "brightness_mean": 0.0367
+      },
+      "intercept": 101.985,
+      "train_r2": 0.0204
+    }
+  }
+}
