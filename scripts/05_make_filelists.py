@@ -1,5 +1,6 @@
-"""Stage 2: write one toolbox file list per model x split x part, all pointing
-into the shared per-model cache. Checks every subject has exactly
+"""Stage 2: mirror each model's cache to the fast internal training drive
+(float32, see por.mirror), then write one toolbox file list per
+model x split x part, all pointing into that mirrored cache. Checks every subject has exactly
 n_frames // chunk chunks, and no subject is in both train and test.
 
     python scripts/05_make_filelists.py
@@ -12,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from por import paths, toolbox
+from por import mirror, paths, toolbox
 from por.io import write_csv
 
 
@@ -27,10 +28,12 @@ def main() -> int:
     subjects = pd.read_csv(paths.SUBJECTS_CSV).set_index("subject")
     problems = []
     for model, spec in toolbox.MODELS.items():
-        cache_dir = paths.get("cache") / spec["cache_name"]
-        if not cache_dir.exists():
-            print(f"[{model}] cache missing, skipped: {cache_dir}")
+        src = paths.get("cache") / spec["cache_name"]
+        done_log = paths.get("data_root") / "logs" / f"preprocess_{model}.log"
+        if not src.exists() or "PREPROCESS_OK" not in done_log.read_text(errors="replace").split("---- restart")[-1]:
+            print(f"[{model}] preprocessing not finished, skipped: {src}")
             continue
+        cache_dir = mirror.mirror(spec["cache_name"])
         per_subject = {s: chunk_files(cache_dir, s) for s in subjects.index}
         for s, files in per_subject.items():
             want = int(subjects.loc[s, "n_frames"]) // spec["chunk"]

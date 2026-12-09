@@ -76,7 +76,7 @@ def experiment_config(model: str, test_list: Path, log_dir: Path, run_name: str,
             "DATASET": "UBFC-rPPG",
             "DO_PREPROCESS": False,
             "DATA_PATH": str(paths.get("raw_ubfc")),
-            "CACHED_PATH": str(paths.get("cache")),
+            "CACHED_PATH": str(paths.get("train_cache")),  # fast float32 mirror (por.mirror)
             "EXP_DATA_NAME": cache,
             "FILE_LIST_PATH": str(lst),
             "BEGIN": 0.0,

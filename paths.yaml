@@ -7,3 +7,4 @@ perturbed: G:/PulseOrPrior_Data/perturbed           # shuffled / frozen copies o
 checkpoints: G:/PulseOrPrior_Data/checkpoints
 toolbox_runs: G:/PulseOrPrior_Data/toolbox_runs
 toolbox: third_party/rPPG-Toolbox                    # relative to repo root
+train_cache: D:/PulseOrPrior_Cache                   # fast internal copy used for training (float32); G: is a slow USB drive

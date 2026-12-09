@@ -9,3 +9,4 @@ venv/
 third_party/rPPG-Toolbox/
 experiments/*/logs/*.tmp
 _links/
+*SMOKE*

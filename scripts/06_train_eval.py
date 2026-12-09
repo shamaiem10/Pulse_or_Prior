@@ -52,7 +52,8 @@ def main() -> int:
 
     print(f"Training {a.model} on {split} (seed {a.seed}, epochs {cfg['TRAIN']['EPOCHS']}) -> log {log_path}")
     t0 = time.time()
-    env = os.environ | {"POR_SEED": str(a.seed), "PYTHONUNBUFFERED": "1"}
+    env = os.environ | {"POR_SEED": str(a.seed), "PYTHONUNBUFFERED": "1",
+                         "POR_WORKERS": os.environ.get("POR_WORKERS", "0")}  # 0: no worker re-imports (small page file)
     with open(log_path, "w", encoding="utf-8") as log:
         rc = subprocess.run([sys.executable, "main.py", "--config_file", str(cfg_path)],
                             cwd=toolbox.TOOLBOX, env=env, stdout=log, stderr=subprocess.STDOUT).returncode

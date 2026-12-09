@@ -15,7 +15,7 @@ import sys
 
 import pandas as pd
 
-from por import collect, paths, toolbox
+from por import collect, mirror, paths, toolbox
 from por.io import write_csv
 
 KINDS = {"E4": ("E4_shuffled", "shuffled"), "E5": ("E5_frozen", "frozen")}
@@ -38,7 +38,7 @@ def main() -> int:
 
     for exp, (folder, kind) in KINDS.items():
         cache_name = f"{toolbox.MODELS[a.model]['cache_name']}_{kind}"
-        cache_dir = paths.get("cache") / cache_name
+        cache_dir = mirror.mirror(cache_name)
         files = sorted(map(str, cache_dir.glob("*_input*.npy")))
         assert files, f"empty perturbed cache {cache_dir}"
         lst = paths.get("filelists") / a.model / f"{kind}_test.csv"
@@ -52,7 +52,7 @@ def main() -> int:
         log_path = exp_dir / "logs" / f"{run}.log"
         with open(log_path, "w", encoding="utf-8") as log:
             rc = subprocess.run([sys.executable, "main.py", "--config_file", str(cfg_path)], cwd=toolbox.TOOLBOX,
-                                env=os.environ | {"POR_SEED": str(a.seed)}, stdout=log,
+                                env=os.environ | {"POR_SEED": str(a.seed), "POR_WORKERS": os.environ.get("POR_WORKERS", "0")}, stdout=log,
                                 stderr=subprocess.STDOUT).returncode
         if rc:
             print(f"{exp}: toolbox failed, see {log_path}")
