@@ -92,6 +92,9 @@ def experiment_config(model: str, test_list: Path, log_dir: Path, run_name: str,
     cfg["LOG"] = {"PATH": str(log_dir)}
     if model_path is not None:
         cfg["INFERENCE"]["MODEL_PATH"] = str(model_path)
+        # Toolbox's own metrics/plots are not used (our evaluator scores everything). Its Bland-Altman
+        # density plot crashes when every prediction is identical (e.g. a frozen video), before outputs are saved.
+        cfg["TEST"]["METRICS"] = ["MAE"]
     return cfg
 
 

@@ -46,7 +46,7 @@ def main() -> int:
 
         run_dir = paths.get("toolbox_runs") / folder / run
         cfg = toolbox.experiment_config(a.model, test_list=lst, log_dir=run_dir, run_name=f"{folder}_{run}",
-                                        model_path=ckpt, cache_name=cache_name)
+                                        model_path=ckpt.as_posix(), cache_name=cache_name)  # toolbox splits MODEL_PATH on "/"
         exp_dir = paths.REPO / "experiments" / folder
         cfg_path = toolbox.write(cfg, exp_dir / "configs" / f"{run}.yaml")
         log_path = exp_dir / "logs" / f"{run}.log"
