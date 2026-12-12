@@ -75,4 +75,4 @@ Long steps run detached (Windows `.cmd` launchers) and are resumable - re-run th
 
 Logs of detached jobs: `G:/PulseOrPrior_Data/logs/`.
 
-Changes from the execution plan are listed in prereg/protocol.md.
+
